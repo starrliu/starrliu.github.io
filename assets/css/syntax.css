@@ -1,0 +1,64 @@
+/* Light syntax highlighting (GitHub) + Dark syntax highlighting (GitHub Dark) */
+
+/* Background */ .bg { background-color: #f7f3ed; color: #28221e; }
+/* PreWrapper */ .chroma { background-color: #f7f3ed; color: #28221e; -webkit-text-size-adjust: none; }
+/* Error */ .chroma .err { color: #f6f8fa; background-color: #82071e; }
+/* LineLink */ .chroma .lnlinks { outline: none; text-decoration: none; color: inherit; }
+/* LineTableTD */ .chroma .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
+/* LineTable */ .chroma .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; }
+/* LineHighlight */ .chroma .hl { background-color: #ebe4db; }
+/* LineNumbersTable */ .chroma .lnt { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em; color: #7f7f7f; }
+/* LineNumbers */ .chroma .ln { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em; color: #7f7f7f; }
+/* Line */ .chroma .line { display: flex; }
+/* Keyword */ .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: #cf222e; }
+/* NameAttribute */ .chroma .na, .chroma .nc, .chroma .nx, .chroma .p, .chroma .ge, .chroma .go { color: #1f2328; }
+/* NameConstant */ .chroma .no, .chroma .nd, .chroma .nt, .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo, .chroma .o, .chroma .ow, .chroma .or { color: #0550ae; }
+/* NameEntity */ .chroma .ni, .chroma .nb, .chroma .nf, .chroma .fm { color: #6639ba; }
+/* NameLabel */ .chroma .nl { color: #900; font-weight: bold; }
+/* NameNamespace */ .chroma .nn { color: #24292e; }
+/* NameBuiltinPseudo */ .chroma .bp { color: #6a737d; }
+/* NameVariable */ .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .vm { color: #953800; }
+/* LiteralString */ .chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1 { color: #0a3069; }
+/* LiteralStringSymbol */ .chroma .ss { color: #032f62; }
+/* Comment */ .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #57606a; font-style: italic; }
+/* GenericDeleted */ .chroma .gd { color: #82071e; background-color: #ffebe9; }
+/* GenericInserted */ .chroma .gi { color: #116329; background-color: #dafbe1; }
+/* GenericUnderline */ .chroma .gl { text-decoration: underline; }
+/* TextWhitespace */ .chroma .w { color: #8c8278; }
+
+/* Dark mode syntax highlighting */
+:root[data-theme="dark"] .bg,
+:root[data-theme="dark"] .chroma { color: #ece5dc; background-color: #221d1a; }
+:root[data-theme="dark"] .chroma .err { color: #f85149; background-color: transparent; }
+:root[data-theme="dark"] .chroma .hl { background-color: #362f2a; }
+:root[data-theme="dark"] .chroma .lnt, :root[data-theme="dark"] .chroma .ln { color: #8b8075; }
+:root[data-theme="dark"] .chroma .k, :root[data-theme="dark"] .chroma .kd, :root[data-theme="dark"] .chroma .kn, :root[data-theme="dark"] .chroma .kr, :root[data-theme="dark"] .chroma .kt, :root[data-theme="dark"] .chroma .nn, :root[data-theme="dark"] .chroma .o, :root[data-theme="dark"] .chroma .ow, :root[data-theme="dark"] .chroma .or, :root[data-theme="dark"] .chroma .gt { color: #ff8b82; }
+:root[data-theme="dark"] .chroma .kc, :root[data-theme="dark"] .chroma .kp, :root[data-theme="dark"] .chroma .no, :root[data-theme="dark"] .chroma .nl, :root[data-theme="dark"] .chroma .py, :root[data-theme="dark"] .chroma .nv, :root[data-theme="dark"] .chroma .vc, :root[data-theme="dark"] .chroma .vg, :root[data-theme="dark"] .chroma .vi, :root[data-theme="dark"] .chroma .vm, :root[data-theme="dark"] .chroma .ld, :root[data-theme="dark"] .chroma .sa, :root[data-theme="dark"] .chroma .dl, :root[data-theme="dark"] .chroma .se, :root[data-theme="dark"] .chroma .sh, :root[data-theme="dark"] .chroma .sr, :root[data-theme="dark"] .chroma .gh, :root[data-theme="dark"] .chroma .gu { color: #8bc4ff; }
+:root[data-theme="dark"] .chroma .nc, :root[data-theme="dark"] .chroma .ne { color: #f2a266; }
+:root[data-theme="dark"] .chroma .nd, :root[data-theme="dark"] .chroma .nf, :root[data-theme="dark"] .chroma .fm, :root[data-theme="dark"] .chroma .nb { color: #d6b4ff; }
+:root[data-theme="dark"] .chroma .ni { color: #ffb36e; }
+:root[data-theme="dark"] .chroma .na, :root[data-theme="dark"] .chroma .nx, :root[data-theme="dark"] .chroma .p { color: #ece5dc; }
+:root[data-theme="dark"] .chroma .nt { color: #8be696; }
+:root[data-theme="dark"] .chroma .l, :root[data-theme="dark"] .chroma .s, :root[data-theme="dark"] .chroma .sb, :root[data-theme="dark"] .chroma .sc, :root[data-theme="dark"] .chroma .sd, :root[data-theme="dark"] .chroma .s2, :root[data-theme="dark"] .chroma .si, :root[data-theme="dark"] .chroma .sx, :root[data-theme="dark"] .chroma .s1, :root[data-theme="dark"] .chroma .ss, :root[data-theme="dark"] .chroma .m, :root[data-theme="dark"] .chroma .mb, :root[data-theme="dark"] .chroma .mf, :root[data-theme="dark"] .chroma .mh, :root[data-theme="dark"] .chroma .mi, :root[data-theme="dark"] .chroma .il, :root[data-theme="dark"] .chroma .mo { color: #b5dcff; }
+:root[data-theme="dark"] .chroma .c, :root[data-theme="dark"] .chroma .ch, :root[data-theme="dark"] .chroma .cm, :root[data-theme="dark"] .chroma .c1, :root[data-theme="dark"] .chroma .cs, :root[data-theme="dark"] .chroma .cp, :root[data-theme="dark"] .chroma .cpf, :root[data-theme="dark"] .chroma .go, :root[data-theme="dark"] .chroma .gp { color: #9c9186; }
+:root[data-theme="dark"] .chroma .gd { color: #ffa8a0; background-color: #491616; }
+:root[data-theme="dark"] .chroma .gi { color: #7ee787; background-color: #14361d; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .bg,
+  :root:not([data-theme]) .chroma { color: #ece5dc; background-color: #221d1a; }
+  :root:not([data-theme]) .chroma .err { color: #f85149; background-color: transparent; }
+  :root:not([data-theme]) .chroma .hl { background-color: #362f2a; }
+  :root:not([data-theme]) .chroma .lnt, :root:not([data-theme]) .chroma .ln { color: #8b8075; }
+  :root:not([data-theme]) .chroma .k, :root:not([data-theme]) .chroma .kd, :root:not([data-theme]) .chroma .kn, :root:not([data-theme]) .chroma .kr, :root:not([data-theme]) .chroma .kt, :root:not([data-theme]) .chroma .nn, :root:not([data-theme]) .chroma .o, :root:not([data-theme]) .chroma .ow, :root:not([data-theme]) .chroma .or, :root:not([data-theme]) .chroma .gt { color: #ff8b82; }
+  :root:not([data-theme]) .chroma .kc, :root:not([data-theme]) .chroma .kp, :root:not([data-theme]) .chroma .no, :root:not([data-theme]) .chroma .nl, :root:not([data-theme]) .chroma .py, :root:not([data-theme]) .chroma .nv, :root:not([data-theme]) .chroma .vc, :root:not([data-theme]) .chroma .vg, :root:not([data-theme]) .chroma .vi, :root:not([data-theme]) .chroma .vm, :root:not([data-theme]) .chroma .ld, :root:not([data-theme]) .chroma .sa, :root:not([data-theme]) .chroma .dl, :root:not([data-theme]) .chroma .se, :root:not([data-theme]) .chroma .sh, :root:not([data-theme]) .chroma .sr, :root:not([data-theme]) .chroma .gh, :root:not([data-theme]) .chroma .gu { color: #8bc4ff; }
+  :root:not([data-theme]) .chroma .nc, :root:not([data-theme]) .chroma .ne { color: #f2a266; }
+  :root:not([data-theme]) .chroma .nd, :root:not([data-theme]) .chroma .nf, :root:not([data-theme]) .chroma .fm, :root:not([data-theme]) .chroma .nb { color: #d6b4ff; }
+  :root:not([data-theme]) .chroma .ni { color: #ffb36e; }
+  :root:not([data-theme]) .chroma .na, :root:not([data-theme]) .chroma .nx, :root:not([data-theme]) .chroma .p { color: #ece5dc; }
+  :root:not([data-theme]) .chroma .nt { color: #8be696; }
+  :root:not([data-theme]) .chroma .l, :root:not([data-theme]) .chroma .s, :root:not([data-theme]) .chroma .sb, :root:not([data-theme]) .chroma .sc, :root:not([data-theme]) .chroma .sd, :root:not([data-theme]) .chroma .s2, :root:not([data-theme]) .chroma .si, :root:not([data-theme]) .chroma .sx, :root:not([data-theme]) .chroma .s1, :root:not([data-theme]) .chroma .ss, :root:not([data-theme]) .chroma .m, :root:not([data-theme]) .chroma .mb, :root:not([data-theme]) .chroma .mf, :root:not([data-theme]) .chroma .mh, :root:not([data-theme]) .chroma .mi, :root:not([data-theme]) .chroma .il, :root:not([data-theme]) .chroma .mo { color: #b5dcff; }
+  :root:not([data-theme]) .chroma .c, :root:not([data-theme]) .chroma .ch, :root:not([data-theme]) .chroma .cm, :root:not([data-theme]) .chroma .c1, :root:not([data-theme]) .chroma .cs, :root:not([data-theme]) .chroma .cp, :root:not([data-theme]) .chroma .cpf, :root:not([data-theme]) .chroma .go, :root:not([data-theme]) .chroma .gp { color: #9c9186; }
+  :root:not([data-theme]) .chroma .gd { color: #ffa8a0; background-color: #491616; }
+  :root:not([data-theme]) .chroma .gi { color: #7ee787; background-color: #14361d; }
+}

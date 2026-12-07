@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{- $profile := hugo.Data.profile -}}
+{{ partial "profile-hero.html" . }}
+<div class="home-sections">
+  <section class="home-section" id="news" aria-labelledby="news-title">
+    {{ partial "section-title.html" (dict "id" "news" "title" "News" "number" "01") }}
+    <ol class="news-list" role="list">
+      {{ range $profile.news -}}
+      <li><time datetime="{{ .date }}">{{ time.Format "Jan 2006" (printf "%s-01" .date) }}</time><p><span class="news-emoji" aria-hidden="true">{{ .icon }}</span> {{ $.RenderString .text }}</p></li>
+      {{ end -}}
+    </ol>
+  </section>
+
+  <section class="home-section" id="publications" aria-labelledby="publications-title">
+    {{ partial "section-title.html" (dict "id" "publications" "title" "Publications" "number" "02" "note" (printf "%02d works" (len hugo.Data.publications))) }}
+    <ol class="pub-list" role="list">
+      {{ range (sort hugo.Data.publications "date" "desc") -}}
+      {{- $primary := "" -}}
+      {{- with .links }}{{ with index . 0 }}{{ $primary = .url }}{{ end }}{{ end -}}
+      <li class="pub-item" id="{{ .id }}">
+        <div class="pub-image">
+          {{- if $primary -}}
+            <a href="{{ $primary }}" aria-label="View {{ .title }}"><img src="{{ .image }}" alt="{{ .image_alt }}" fetchpriority="low" decoding="async"></a>
+          {{- else -}}
+            <img src="{{ .image }}" alt="{{ .image_alt }}" fetchpriority="low" decoding="async">
+          {{- end -}}
+        </div>
+        <div class="pub-content">
+          <div class="pub-meta"><span class="venue">{{ .venue }}</span>{{ with .award }}<span class="award">{{ . }}</span>{{ end }}</div>
+          <h3>{{ if $primary }}<a href="{{ $primary }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+          <p class="authors">{{ range $i, $author := split .authors ", " }}{{ if $i }}, {{ end }}{{ if eq $author $profile.name }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end }}{{ end }}</p>
+          <ul class="pub-links" aria-label="Publication links" role="list">
+            {{ range .links }}<li><a href="{{ .url }}">{{ .label }}{{ partial "icon.html" "out" }}</a></li>{{ end }}
+          </ul>
+        </div>
+      </li>
+      {{ end -}}
+    </ol>
+  </section>
+
+  <section class="home-section" id="education" aria-labelledby="education-title">
+    {{ partial "section-title.html" (dict "id" "education" "title" "Education" "number" "03") }}
+    <ol class="edu-list" role="list">
+      {{ range $profile.education -}}
+      <li><div class="edu-date"><time datetime="{{ .from }}">{{ .from }}</time> – {{ with .to }}<time datetime="{{ . }}">{{ . }}</time>{{ else }}Present{{ end }}</div><div class="edu-details"><h3>{{ .degree }}</h3><p>{{ .school }}</p></div></li>
+      {{ end -}}
+    </ol>
+  </section>
+
+  <section class="home-section" id="service" aria-labelledby="service-title">
+    {{ partial "section-title.html" (dict "id" "service" "title" "Service" "number" "04") }}
+    <div class="service-list">
+      {{ range $profile.service -}}
+      <div class="service-entry"><h3>{{ .title }}</h3>{{ $.RenderString (dict "display" "block") .text }}</div>
+      {{ end -}}
+    </div>
+  </section>
+</div>
+{{ end }}

@@ -1,0 +1,33 @@
+{{ define "main" }}
+<div class="list-wrap">
+  <header class="list-head">
+    <p class="eyebrow list-kicker"><span></span>{{ if eq .Kind "term" }}Topic{{ else if eq .Kind "taxonomy" }}Index{{ else }}Writing{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="list-dek">{{ . }}</p>{{ end }}
+  </header>
+  {{- $search := and (eq .Section "posts") .Site.Params.blogSearch }}
+  {{- if $search }}
+  <div class="blog-search" id="search" hidden>
+    <label for="blog-query">Search the blog</label>
+    <div>{{ partial "icon.html" "search" }}<input id="blog-query" type="search" placeholder="Filter by title, topic, or excerpt…"></div>
+    <p class="search-status" role="status" aria-live="polite"></p>
+  </div>
+  {{ end -}}
+  <ol class="post-list" role="list" aria-label="{{ .Title }}">
+    {{ range .Pages -}}
+      {{ if .IsPage }}
+      <li class="post-item"{{ if $search }} data-search="{{ delimit (union .Params.categories .Params.tags) " " }} {{ .Title }} {{ .Plain }}"{{ end }}>
+        <article class="post-card">
+          <div class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>{{ with .Params.categories }}<span>{{ index . 0 }}</span>{{ end }}</div>
+          <h2 lang="{{ or .Params.reading_language "en" }}"><a href="{{ .RelPermalink }}">{{ .Title }} <span>{{ partial "icon.html" "arrow" }}</span></a></h2>
+          <p class="post-excerpt" lang="{{ or .Params.reading_language "en" }}">{{ or .Description (.Plain | strings.Truncate 155) }}</p>
+        </article>
+      </li>
+      {{ else }}
+      <li class="post-item"><article class="post-card"><h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2><p class="post-excerpt">{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</p></article></li>
+      {{ end -}}
+    {{ end -}}
+  </ol>
+  {{ if eq .Section "posts" }}<a class="feed-link" href="/posts/index.xml">{{ partial "icon.html" "rss" }} Subscribe via RSS</a>{{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,50 @@
+name: Xingyuming Liu
+name_zh: 刘星宇明
+affiliation: Peking University
+location: Beijing, China
+portrait: /images/avatar.jpg
+social:
+  - label: GitHub
+    icon: github
+    url: https://github.com/starrliu
+  - label: Email
+    icon: mail
+    url: mailto:liuxym@pku.edu.cn
+  - label: RSS
+    icon: rss
+    url: /posts/index.xml
+news:
+  - date: '2026-05'
+    icon: 🏆
+    text: 'Our paper *[mTrack](https://dl.acm.org/doi/10.1145/3774906.3800473)* received a Best Paper Honorable Mention at SenSys 2026.'
+  - date: '2025-11'
+    icon: 🚶
+    text: 'I started an internship at Microsoft Research Asia (MSRA) in Beijing, working on embodied AI under the mentorship of [Ruichun Ma](https://www.microsoft.com/en-us/research/people/ruichunma/) and [Jiaolong Yang](https://jlyang.org/).'
+  - date: '2025-11'
+    icon: 📑
+    text: 'Our paper *mTrack* was accepted to SenSys 2026! We introduce an RFID-vision hybrid tracking system for long-term analysis of mouse social behavior.'
+  - date: '2024-09'
+    icon: 🧑🏻‍🎓
+    text: 'I began my Ph.D. at Peking University.'
+education:
+  - from: '2024'
+    degree: Ph.D. in Computer Science
+    school: School of Computer Science, Peking University
+  - from: '2021'
+    to: '2024'
+    degree: Bachelor's Degree in Computer Science
+    school: School of Electronics Engineering and Computer Science, Peking University
+  - from: '2019'
+    to: '2021'
+    degree: Undergraduate Studies
+    school: College of Chemistry and Molecular Engineering, Peking University
+service:
+  - title: Teaching Assistant
+    text: |
+      - Computer Networks (Honor Track), Peking University, 2024, 2025.
+      - Data Structures and Algorithms, Peking University, 2023, 2024, 2026.
+      - Introduction to Information Science and Technology (Turing Program), Peking University, 2023.
+  - title: Sports
+    text: |
+      - PKU Handball Team, [since 2023](/assets/img/2025/pku_handball.jpg).
+          - 12/2025: 🤾 Won the bronze medal in the 2025 Capital Universities Handball League (High-level Division).

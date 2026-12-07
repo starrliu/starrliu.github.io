@@ -1,0 +1,3 @@
+<ul class="social-links" aria-label="Contact and feeds" role="list">
+  {{ range hugo.Data.profile.social }}<li><a href="{{ .url }}">{{ partial "icon.html" .icon }}{{ .label }}</a></li>{{ end }}
+</ul>

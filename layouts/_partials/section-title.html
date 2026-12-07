@@ -1,0 +1,5 @@
+<header class="section-title">
+  <span class="section-number" aria-hidden="true">{{ .number }}</span>
+  <h2 id="{{ .id }}-title">{{ .title }}</h2>
+  {{ with .note }}<span class="section-note">{{ . }}</span>{{ end }}
+</header>

@@ -1,0 +1,19 @@
+{{- $profile := hugo.Data.profile -}}
+<section class="profile" id="bio" aria-labelledby="profile-title">
+  <header class="profile-heading">
+    <p class="eyebrow profile-kicker">Bio <span></span> {{ $profile.affiliation }}</p>
+    <h1 id="profile-title">{{ $profile.name }}</h1>
+    <p class="native-name" lang="zh-Hans">{{ $profile.name_zh }}</p>
+  </header>
+  <div class="profile-copy">
+    <div class="bio-copy">{{ .Content }}</div>
+    {{ partial "social.html" . }}
+  </div>
+  <figure class="portrait">
+    <img src="{{ $profile.portrait }}" alt="Portrait of {{ $profile.name }}" width="980" height="980" fetchpriority="high">
+    <figcaption>{{ $profile.location }}</figcaption>
+  </figure>
+</section>
+<nav class="home-nav" aria-label="On this page">
+  <span>Contents</span><a href="#news">News</a><a href="#publications">Publications</a><a href="#education">Education</a><a href="#service">Service</a>
+</nav>

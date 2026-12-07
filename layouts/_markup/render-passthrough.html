@@ -1,0 +1,7 @@
+{{- $block := eq .Type "block" -}}
+{{- $options := dict "output" "mathml" "displayMode" $block -}}
+{{- if $block }}<div class="math-block" tabindex="0" role="group" aria-label="Equation">{{ end -}}
+{{- with try (transform.ToMath .Inner $options) -}}
+  {{- with .Err -}}{{ errorf "Invalid TeX at %s: %s" $.Position . }}{{- else -}}{{ .Value }}{{- end -}}
+{{- end -}}
+{{- if $block }}</div>{{ end -}}

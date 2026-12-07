@@ -1,0 +1,27 @@
+{{ define "main" }}
+<article class="article-wrap">
+  <header class="article-head">
+    <a class="article-back" href="/posts/" lang="en">{{ partial "icon.html" "arrow" }} All posts</a>
+    <h1>{{ .Title }}</h1>
+    <div class="article-meta" lang="en">
+      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+      {{ with .Params.categories }}<span>{{ index . 0 }}</span>{{ end }}
+      {{ with .Params.tags }}<ul class="tag-list" aria-label="Tags" role="list">{{ range . }}<li><a href="{{ printf "/tags/%s/" (. | urlize) }}">#{{ . }}</a></li>{{ end }}</ul>{{ end }}
+    </div>
+  </header>
+  {{- $toc := .TableOfContents -}}
+  {{ if in $toc "<li>" }}
+  <details class="article-toc" open>
+    <summary lang="en">On this page</summary>
+    {{ $toc }}
+  </details>
+  {{ end }}
+  <div class="prose">{{ .Content }}</div>
+  {{- if or .PrevInSection .NextInSection }}
+  <nav class="adjacent" aria-label="Adjacent posts" lang="en">
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><span>← Older post</span><strong lang="{{ or .Params.reading_language "en" }}">{{ .Title }}</strong></a>{{ end }}
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><span>Newer post →</span><strong lang="{{ or .Params.reading_language "en" }}">{{ .Title }}</strong></a>{{ end }}
+  </nav>
+  {{ end }}
+</article>
+{{ end }}

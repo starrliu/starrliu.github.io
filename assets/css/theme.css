@@ -1,0 +1,110 @@
+@font-face {
+  font-family: Literata; src: url('/fonts/literata.woff2') format('woff2');
+  font-style: normal; font-weight: 400 700; font-display: swap;
+}
+@font-face {
+  font-family: Literata; src: url('/fonts/literata-italic.woff2') format('woff2');
+  font-style: italic; font-weight: 400 700; font-display: swap;
+}
+:root {
+  --body: Literata, Georgia, "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --width: 48rem; --measure: 48rem; --radius: .18rem;
+  --bg: #fffdfa; --surface: #f7f3ed; --ink: #28221e; --muted: #5e554d;
+  --line: #ded6cd; --accent: #762d43; --tint: #f3e7e8;
+  --award-ink: #662b3c; --award-bg: #f3e7e8;
+  --reading-size: 1.125rem; --reading-line: 1.86;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171412; --surface: #221d1a; --ink: #ece5dc; --muted: #b0a599;
+  --line: #362f2a; --accent: #e096aa; --tint: #3b232b;
+  --award-ink: #f0bfd0; --award-bg: #3b232b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #171412; --surface: #221d1a; --ink: #ece5dc; --muted: #b0a599;
+    --line: #362f2a; --accent: #e096aa; --tint: #3b232b;
+    --award-ink: #f0bfd0; --award-bg: #3b232b;
+  }
+}
+body { font-size: 1.06rem; line-height: 1.78; }
+.topbar { border: 0; }
+.topbar-inner { border-bottom: 3px double var(--line); min-height: 4.65rem; }
+.brand { font-family: var(--body); font-weight: 650; letter-spacing: -.025em; }
+.brand-mark { display: none; }
+.site-nav { gap: clamp(1rem, 3.1vw, 1.85rem); font: 550 .94rem/1.35 var(--body); }
+.site-nav a[aria-current] { text-decoration-thickness: 1px; }
+.profile { grid-template-columns: minmax(0, 1fr) clamp(8.5rem, 22vw, 11rem); column-gap: clamp(1.3rem, 4vw, 2.4rem); row-gap: 1.5rem; margin-top: clamp(2.5rem, 6vw, 4.6rem); align-items: start; }
+.profile-heading { grid-column: 1 / -1; }
+.eyebrow span { width: .32rem; height: .32rem; margin: 0 .45rem .1rem; background: var(--accent); transform: rotate(45deg); }
+.list-kicker span { margin-inline: 0 .65rem; }
+h1 { font-weight: 550; letter-spacing: -.035em; }
+.profile h1 { font-size: clamp(2.1rem, 4.4vw, 3rem); line-height: 1.15; }
+.native-name { margin-top: .45rem; font-family: var(--body); font-size: 1.02rem; }
+.bio-copy { margin-top: 0; }
+.social-links { gap: .35rem 1.15rem; }
+.social-links a { font: 550 .91rem/1.5 var(--body); }
+.social-links svg { width: .85rem; height: .85rem; }
+.portrait { margin-top: .34rem; padding: .3rem; border: 1px solid var(--line); }
+.portrait img { filter: saturate(.66); }
+.portrait figcaption { display: block; padding: .28rem 0 .05rem; text-align: center; font: italic 400 .76rem/1.5 var(--body); }
+.home-nav { margin-top: 1.9rem; padding-block: .66rem; border-block: 1px solid var(--line); font: 500 .9rem/1.45 var(--body); }
+.home-nav span { font-style: italic; margin-right: .25rem; }
+.home-section { margin-top: clamp(2.3rem, 5vw, 3.65rem); }
+.section-title { border-bottom: 1px solid var(--line); padding-bottom: .57rem; }
+.section-title h2 { font-weight: 550; letter-spacing: -.035em; }
+.section-number { font: italic 500 .82rem/1 var(--body); letter-spacing: 0; }
+.section-note { font: italic 400 .88rem/1.2 var(--body); letter-spacing: 0; text-transform: none; }
+.news-list li + li { margin-top: .67rem; }
+.news-list time, .edu-date, .post-meta, .article-meta { font-family: var(--body); font-size: .85rem; }
+.pub-item { grid-template-columns: minmax(0, 1fr) clamp(6.7rem, 19vw, 9.2rem); gap: .9rem 1.4rem; padding: 1rem 0 1.05rem; border-bottom: 1px solid var(--line); }
+.pub-item:first-child { padding-top: .15rem; }
+.pub-image { grid-column: 2; grid-row: 1; aspect-ratio: 1.45; border: 1px solid var(--line); background: var(--surface); }
+.pub-image a { display: block; width: 100%; height: 100%; position: relative; }
+.pub-content { grid-column: 1; grid-row: 1; }
+.pub-content h3 { font-weight: 600; line-height: 1.4; font-size: 1.16rem; }
+.pub-content h3 a { color: var(--ink); text-decoration: none; }
+.pub-content h3 a:hover { color: var(--accent); text-decoration: underline; }
+.pub-meta { font-family: var(--body); letter-spacing: 0; text-transform: none; font-style: italic; font-size: .88rem; }
+.award { border-radius: 0; font-size: .77rem; font-style: normal; }
+.authors { font-size: .93rem; }
+.pub-links { gap: .3rem .85rem; }
+.pub-links a { font-family: var(--body); font-weight: 500; font-size: .91rem; }
+.edu-details h3, .service-entry h3 { font-weight: 600; }
+.service-list { gap: 1.4rem; }
+.service-entry ul ul { margin-top: .22rem; }
+.footer-inner { border-top: 3px double var(--line); }
+.list-head, .article-head { border-bottom: 3px double var(--line); padding-bottom: 1.25rem; }
+.list-dek { font-style: italic; }
+.post-card { padding: .9rem 0 1.1rem; }
+.post-item { border-block-end: 1px solid var(--line); }
+.post-item:first-child .post-card { padding-top: 0; }
+.post-card h2 { font-weight: 600; }
+.post-card h2 svg { display: none; }
+.article-toc { background: var(--surface); border: 0; border-left: 2px solid var(--line); }
+.article-toc summary, .article-toc nav { font-family: var(--body); }
+.prose h2, .prose h3, .prose h4 { font-weight: 600; }
+.prose h2 { border-block-end: 1px solid var(--line); padding-block-end: .33rem; }
+.prose pre { border: 1px solid var(--line); }
+.adjacent a { background: transparent; padding-left: 0; }
+.theme-toggle { width: 2.15rem; min-height: 2.15rem; border-radius: 50%; background: transparent; }
+.theme-toggle:hover { border-color: var(--accent); background: var(--surface); }
+.site-nav .nav-tool { width: 2.15rem; min-height: 2.15rem; }
+.blog-search label { font-family: var(--body); font-style: italic; font-weight: 500; color: var(--muted); }
+.blog-search input { border-radius: var(--radius); font-family: var(--body); }
+.blog-search input:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+:root[data-theme="dark"] .portrait img { filter: saturate(.76) brightness(.94); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .portrait img { filter: saturate(.76) brightness(.94); }
+}
+@media (max-width: 555px) {
+  .profile { grid-template-columns: 1fr; gap: 1rem; }
+  .portrait { width: min(45%, 10rem); }
+  .profile h1 { letter-spacing: -.048em; }
+}
+@media (max-width: 395px) {
+  .pub-item { grid-template-columns: 1fr; }
+  .pub-image { grid-column: 1; grid-row: 1; width: min(100%, 8.8rem); }
+  .pub-content { grid-row: 2; }
+}

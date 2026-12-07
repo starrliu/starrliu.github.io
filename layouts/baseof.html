@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{ or .Params.reading_language .Site.Language.Locale }}" id="top" class="{{ .Site.Params.design }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
+  {{- $description := or .Description .Site.Params.description }}
+  {{- if and .IsPage (not .Description) }}{{ $description = .Plain | strings.Truncate 155 }}{{ end }}
+  <meta name="description" content="{{ $description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ .Site.Title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:image" content="{{ absURL "images/avatar.jpg" }}">
+  <link rel="icon" href="/assets/img/favicons/favicon.ico" sizes="any">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} · Blog" href="/posts/index.xml">
+  {{ if .Site.Params.themeToggle -}}
+    <script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+  {{- end }}
+  {{- $styles := slice (resources.Get "css/base.css") (resources.Get "css/theme.css") }}
+  {{- if .IsPage }}{{ $styles = $styles | append (resources.Get "css/syntax.css") }}{{ end }}
+  {{- $css := $styles | resources.Concat "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{ if or .Site.Params.themeToggle .Site.Params.blogSearch -}}
+    {{- $js := resources.Get "js/site.js" | minify | fingerprint }}
+    <script defer src="{{ $js.RelPermalink }}"></script>
+  {{- end }}
+</head>
+<body class="{{ if .IsHome }}page-home{{ else if .IsPage }}page-article{{ else }}page-list{{ end }}">
+  <a class="skip-link" href="#main" lang="en">Skip to content</a>
+  <header class="topbar" lang="en">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/" aria-label="{{ .Site.Title }}, home"><span class="brand-mark" aria-hidden="true">XL</span><span class="brand-name">{{ .Site.Title }}</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a>
+        <a href="/posts/"{{ if eq .Section "posts" }} aria-current="{{ if .IsPage }}location{{ else }}page{{ end }}"{{ end }}>Blog</a>
+        {{ if .Site.Params.blogSearch }}<a class="nav-tool" href="/posts/#search" aria-label="Search the blog" title="Search the blog">{{ partial "icon.html" "search" }}</a>{{ end }}
+      </nav>
+      {{ if .Site.Params.themeToggle }}
+      <button class="theme-toggle" type="button" title="Switch color theme" aria-label="Dark mode" aria-pressed="false" hidden>
+        <span class="when-light">{{ partial "icon.html" "moon" }}</span><span class="when-dark">{{ partial "icon.html" "sun" }}</span>
+      </button>
+      {{ end }}
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1">{{ block "main" . }}{{ end }}</main>
+  <footer class="site-footer" lang="en">
+    <div class="shell footer-inner">
+      <span>© {{ now.Year }} {{ .Site.Title }}</span>
+      <div><a href="/posts/index.xml">RSS</a><a href="#top">Back to top {{ partial "icon.html" "up" }}</a></div>
+    </div>
+  </footer>
+</body>
+</html>

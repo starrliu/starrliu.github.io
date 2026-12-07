@@ -1,0 +1,27 @@
+baseURL = 'https://starrliu.github.io/'
+locale = 'en'
+timeZone = 'Asia/Shanghai'
+title = 'Xingyuming Liu'
+
+[params]
+  design = 'editorial'
+  themeToggle = true
+  blogSearch = true
+  description = 'Xingyuming Liu (刘星宇明), Ph.D. student at Peking University working on physical AI, robotics, and biomedicine.'
+
+[markup.highlight]
+  noClasses = false
+
+[markup.goldmark.renderer]
+  # The source posts contain HTML comments; their contents remain hidden.
+  unsafe = true
+
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['$$', '$$'], ['\[', '\]']]
+    inline = [['$', '$'], ['\(', '\)']]
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 4
