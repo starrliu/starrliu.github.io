@@ -38,3 +38,15 @@ if (search) {
   update();
   focusSearch();
 }
+
+for (const box of document.querySelectorAll('[data-authors-collapsible]')) {
+  const shortEl = box.querySelector('.authors-short');
+  const fullEl = box.querySelector('.authors-full');
+  for (const btn of box.querySelectorAll('.authors-toggle')) {
+    btn.addEventListener('click', () => {
+      const expand = btn.getAttribute('aria-expanded') === 'false';
+      shortEl.hidden = expand;
+      fullEl.hidden = !expand;
+    });
+  }
+}

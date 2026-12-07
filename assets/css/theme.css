@@ -69,6 +69,13 @@ h1 { font-weight: 550; letter-spacing: -.035em; }
 .pub-meta { font-family: var(--body); letter-spacing: 0; text-transform: none; font-style: italic; font-size: .88rem; }
 .award { border-radius: 0; font-size: .77rem; font-style: normal; }
 .authors { font-size: .93rem; }
+.authors-toggle {
+  appearance: none; background: none; border: 0; padding: 0; margin: 0;
+  font: italic 400 inherit var(--body); color: var(--muted); cursor: pointer;
+  text-decoration: underline dotted; text-underline-offset: .2em; text-decoration-thickness: 1px;
+}
+.authors-toggle:hover { color: var(--accent); text-decoration-style: solid; }
+.authors-collapse { margin-left: .25rem; font-size: .88em; }
 .pub-links { gap: .3rem .85rem; }
 .pub-links a { font-family: var(--body); font-weight: 500; font-size: .91rem; }
 .edu-details h3, .service-entry h3 { font-weight: 600; }

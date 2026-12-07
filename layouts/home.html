@@ -28,7 +28,27 @@
         <div class="pub-content">
           <div class="pub-meta"><span class="venue">{{ .venue }}</span>{{ with .award }}<span class="award">{{ . }}</span>{{ end }}</div>
           <h3>{{ if $primary }}<a href="{{ $primary }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
-          <p class="authors">{{ range $i, $author := split .authors ", " }}{{ if $i }}, {{ end }}{{ if eq $author $profile.name }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end }}{{ end }}</p>
+          {{- $authors := split .authors ", " -}}
+          {{- $limit := or .max_authors site.Params.maxAuthors 10 -}}
+          {{- if gt (len $authors) $limit -}}
+            {{- $selfIdx := -1 -}}
+            {{- range $i, $a := $authors }}{{ if eq $a $profile.name }}{{ $selfIdx = $i }}{{ end }}{{ end -}}
+            {{- $cut := cond (and (ge $selfIdx 5) (lt $selfIdx $limit)) (add $selfIdx 1) (cond (gt $limit 6) 6 $limit) -}}
+            <p class="authors" data-authors-collapsible>
+              <span class="authors-short">
+                {{- if ge $selfIdx $cut -}}
+                  {{- range $i, $author := first 3 $authors }}{{ if $i }}, {{ end }}{{ if eq $author $profile.name }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end }}{{ end }}, …, <strong>{{ $profile.name }}</strong>
+                {{- else -}}
+                  {{- range $i, $author := first $cut $authors }}{{ if $i }}, {{ end }}{{ if eq $author $profile.name }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end }}{{ end }}
+                {{- end -}}, <button class="authors-toggle" type="button" aria-expanded="false" title="Show all {{ len $authors }} authors">et al.</button>
+              </span>
+              <span class="authors-full" hidden>
+                {{- range $i, $author := $authors }}{{ if $i }}, {{ end }}{{ if eq $author $profile.name }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end }}{{ end }} <button class="authors-toggle authors-collapse" type="button" aria-expanded="true" title="Collapse author list">(less)</button>
+              </span>
+            </p>
+          {{- else -}}
+            <p class="authors">{{ range $i, $author := $authors }}{{ if $i }}, {{ end }}{{ if eq $author $profile.name }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end }}{{ end }}</p>
+          {{- end -}}
           <ul class="pub-links" aria-label="Publication links" role="list">
             {{ range .links }}<li><a href="{{ .url }}">{{ .label }}{{ partial "icon.html" "out" }}</a></li>{{ end }}
           </ul>
