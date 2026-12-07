@@ -1,3 +1,25 @@
+- id: cogact2
+  title: "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation"
+  date: "2026-11"
+  venue: arXiv 2026
+  authors: Yaobo Liang, Lin Luo, Chengtang Yao, Zhenhua Liu, Xi Chen, Sicheng Xu, Xingyuming Liu, Qingwen Yang, Huizhi Liang, Lingyu Kong, Zili Lin, Huanshuo Dong, Zhiyan Zhang, Qixiu Li, ZhiYuan Feng, Yuchen Lin, Yizhong Zhang, Hao Chen, Lijun Sun, Chenren Xu, Ziqing Gu, Xin Jin, Baining Guo, Jiaolong Yang
+  image: /assets/img/publications/cogact2.webp
+  image_alt: CogACT2 robotic manipulation task montage across diverse real-world and simulated environments
+  image_source: https://microsoft.github.io/CogACT2/assets/images/hero-task-montage.webp
+  links:
+    - label: Project
+      url: https://microsoft.github.io/CogACT2/
+      icon: fas fa-globe
+    - label: Paper
+      url: https://arxiv.org/abs/2611.37948
+      icon: far fa-file-pdf
+    - label: Code
+      url: https://github.com/microsoft/cogact2
+      icon: fab fa-github
+    - label: Models
+      url: https://huggingface.co/collections/microsoft/cogact2
+      icon: fas fa-cube
+
 - id: musevla
   title: "MuseVLA: An Adaptive Multimodal Sensing Vision-Language-Action Model for Robotic Manipulation"
   date: "2026-06"
@@ -46,35 +68,6 @@
       icon: far fa-file-pdf
     - label: Poster
       url: https://iclr.cc/virtual/2023/13623
-      icon: far fa-image
-
-- id: liquid-identification
-  title: "Demo: Liquid Identification via Vision-Guided mmWave Imaging and LLM Reasoning"
-  date: "2025-06"
-  venue: MobiSys 2025 · Demo
-  authors: Bo Liang, Jingzhe Peng, Xingyuming Liu, Chen Gong, Chenren Xu
-  image: /assets/img/publications/liquid-identification.webp
-  image_alt: RGB-D camera and mmWave radar platform for liquid identification
-  image_source: https://galaxywalk.github.io/images/pub/erlangsight.webp
-  links:
-    - label: Demo
-      url: https://galaxywalk.github.io/files/mobisys25-erlangsight.pdf
-      icon: far fa-file-pdf
-    - label: Poster
-      url: https://galaxywalk.github.io/files/mobisys25-erlangsight-poster.pdf
-      icon: far fa-image
-
-- id: smart-agriculture
-  title: "Poster: Empower Smart Agriculture with RFID Reference Infrastructure"
-  date: "2023-09"
-  venue: SECON 2023 · Poster
-  authors: Bo Liang, Xingyuming Liu, YuCheng Wan, Siyao Cheng, Jie Liu, Chenren Xu
-  image: /assets/img/publications/smart-agriculture.webp
-  image_alt: RFID reference grid and drone used for smart agriculture
-  image_source: https://galaxywalk.github.io/images/pub/secon23.webp
-  links:
-    - label: Poster
-      url: https://ieeexplore.ieee.org/abstract/document/10287453
       icon: far fa-image
 
 - id: glcc
