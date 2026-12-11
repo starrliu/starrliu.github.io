@@ -2,7 +2,7 @@ name: Xingyuming Liu
 name_zh: 刘星宇明
 affiliation: Peking University
 location: Beijing, China
-portrait: /images/avatar.jpg
+# portrait: /images/avatar.jpg
 social:
   - label: GitHub
     icon: github

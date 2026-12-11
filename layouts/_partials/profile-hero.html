@@ -9,10 +9,12 @@
     <div class="bio-copy">{{ .Content }}</div>
     {{ partial "social.html" . }}
   </div>
+  {{- with $profile.portrait }}
   <figure class="portrait">
-    <img src="{{ $profile.portrait }}" alt="Portrait of {{ $profile.name }}" width="980" height="980" fetchpriority="high">
+    <img src="{{ . }}" alt="Portrait of {{ $profile.name }}" width="980" height="980" fetchpriority="high">
     <figcaption>{{ $profile.location }}</figcaption>
   </figure>
+  {{- end }}
 </section>
 <nav class="home-nav" aria-label="On this page">
   <span>Contents</span><a href="#news">News</a><a href="#publications">Publications</a><a href="#education">Education</a><a href="#service">Service</a>
