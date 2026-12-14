@@ -23,3 +23,10 @@ tags: []     # TAG names should always be lowercase
     - A paper reading & discovering platform that uses AI to help researchers find & read papers more efficiently.
     - Just replace arXiv with AlphaXiv in the URL.
     - Integrate with DeepResearch.
+
+## Blogs
+
+- [The flavor of the bitter lesson for computer vision](https://www.vincentsitzmann.com/blog/bitter_lesson_of_cv/) by [Vincent Sitzmann](https://www.vincentsitzmann.com/)
+    - Associate Professor at MIT, with great works on video generation and robot learning (e.g., [Diffusion Forcing](https://arxiv.org/pdf/2407.01392), [History-Guided Video Diffusion](https://arxiv.org/pdf/2502.06764)).
+    - Argues that traditional computer vision tasks (classification, segmentation, 3D reconstruction, etc.) are about to go away because their outputs are not well-defined, and that **action** is a better metric.
+    - A call to abandon the conventional boundaries between computer vision and robot learning, and instead focus on the problems that arise when building machines that both perceive and act.
