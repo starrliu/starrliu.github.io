@@ -14,6 +14,12 @@ social:
     icon: rss
     url: /posts/index.xml
 news:
+  - date: '2026-12'
+    icon: 📑
+    text: 'Our paper *[MuseVLA](https://arxiv.org/pdf/2606.17598)* was accepted to ICLR 2027! We introduce an adaptive multimodal sensing VLA model for robotic manipulation.'
+  - date: '2026-11'
+    icon: 🚀
+    text: 'We released *[CogACT2](https://arxiv.org/abs/2611.37948)*, a 2.4B VLA model with strong and generalizable robotic manipulation capabilities—check out our [project website](https://microsoft.github.io/CogACT2/)!'
   - date: '2026-05'
     icon: 🏆
     text: 'Our paper *[mTrack](https://dl.acm.org/doi/10.1145/3774906.3800473)* received a Best Paper Honorable Mention at SenSys 2026.'
