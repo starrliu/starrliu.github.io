@@ -30,6 +30,9 @@
   image_alt: MuseVLA robot with a dexterous hand and sensor module including a microphone array, mmWave radar, infrared cameras, and an RGB-D camera
   image_source: User-provided hardware image
   links:
+    - label: Project
+      url: https://microsoft.github.io/MuseVLA/
+      icon: fas fa-globe
     - label: Paper
       url: https://arxiv.org/pdf/2606.17598
       icon: far fa-file-pdf
