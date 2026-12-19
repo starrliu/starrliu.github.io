@@ -50,6 +50,9 @@ service:
       - Computer Networks (Honor Track), Peking University, 2024, 2025.
       - Data Structures and Algorithms, Peking University, 2023, 2024, 2026.
       - Introduction to Information Science and Technology (Turing Program), Peking University, 2023.
+  - title: Reviewer
+    text: |
+      - CVPR 2027, RSS 2027.
   - title: Sports
     text: |
       - PKU Handball Team, [since 2023](/assets/img/2025/pku_handball.jpg).
